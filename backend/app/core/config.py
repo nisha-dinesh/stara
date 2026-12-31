@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     environment: Literal["development", "test", "production"] = "development"
     database_url: SecretStr
     jwt_secret: SecretStr = Field(min_length=32)
+    redis_url: SecretStr = SecretStr("redis://127.0.0.1:6379/0")
 
     @field_validator("database_url")
     @classmethod
@@ -33,3 +34,4 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+

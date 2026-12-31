@@ -9,6 +9,7 @@ click==8.5.1
 colorama==0.4.6
 dnspython==2.9.2
 email-validator==2.4.0
+fakeredis==2.42.1
 fastapi==0.170.8
 h11==0.16.0
 httpcore2==2.18.4
@@ -34,6 +35,8 @@ pytest==9.2.0
 python-dotenv==1.2.5
 python-multipart==0.0.37
 PyYAML==6.0.5
+redis==8.2.1
+sortedcontainers==2.4.0
 SQLAlchemy==2.1.10
 starlette==1.11.2
 truststore==0.10.5
