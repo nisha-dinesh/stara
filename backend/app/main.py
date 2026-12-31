@@ -18,3 +18,6 @@ app.include_router(health_router)
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(users_router, prefix="/api/v1")
 app.include_router(incidents_router, prefix="/api/v1")
+
+from app.api.v1.deployments import router as deployments_router  # noqa: E402
+app.include_router(deployments_router, prefix="/api/v1")
