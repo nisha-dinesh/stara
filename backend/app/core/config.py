@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     app_name: str = "Stara API"
     environment: Literal["development", "test", "production"] = "development"
     database_url: SecretStr
+    jwt_secret: SecretStr = Field(min_length=32)
 
     @field_validator("database_url")
     @classmethod
