@@ -22,6 +22,8 @@ def create_incident(db: Session, data: IncidentIn, user: User) -> Incident:
 
 def update_incident(db: Session, incident: Incident,
                     data: IncidentUpdate, user: User) -> Incident:
+    if data.deployment_id:
+        incident.deployment_id = data.deployment_id
     if data.severity:
         incident.severity = data.severity
     if data.status:

@@ -15,6 +15,7 @@ class IncidentIn(BaseModel):
     service: str = Field(min_length=1, max_length=100)
     severity: Severity
     started_at: AwareDatetime
+    deployment_id: uuid.UUID | None = None
 
     @field_validator("started_at")
     @classmethod
@@ -29,10 +30,11 @@ class IncidentUpdate(BaseModel):
 
     status: IncidentStatus | None = None
     severity: Severity | None = None
+    deployment_id: uuid.UUID | None = None
 
     @model_validator(mode="after")
     def needs_a_change(self):
-        if self.status is None and self.severity is None:
+        if not (self.status or self.severity or self.deployment_id):
             raise ValueError("Send a status or a severity")
         return self
 
@@ -48,4 +50,5 @@ class IncidentOut(BaseModel):
     status: IncidentStatus
     started_at: datetime
     resolved_at: datetime | None
+    deployment_id: uuid.UUID | None
     created_at: datetime

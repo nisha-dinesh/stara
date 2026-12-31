@@ -15,7 +15,8 @@ Writer = Annotated[User, Depends(require_role(Role.ADMIN, Role.ENGINEER))]
 
 @router.post("", response_model=DeploymentOut, status_code=201)
 def create(data: DeploymentIn, db: DbSession, user: Writer):
-    item = Deployment(id=uuid.uuid4(), created_by=user.id, **data.model_dump())
+    item = Deployment(id=uuid.uuid4(), created_by=user.id, **data.model_dump(exclude={"changes"}),
+                      changes=[c.model_dump(mode="json") for c in data.changes])
     db.add(item)
     db.add(AuditLog(actor_id=user.id, action="deployment.create",
                     entity_type="deployment", entity_id=str(item.id)))

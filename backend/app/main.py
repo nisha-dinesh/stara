@@ -21,3 +21,6 @@ app.include_router(incidents_router, prefix="/api/v1")
 
 from app.api.v1.deployments import router as deployments_router  # noqa: E402
 app.include_router(deployments_router, prefix="/api/v1")
+
+from app.api.v1.metrics import router as metrics_router  # noqa: E402
+app.include_router(metrics_router, prefix="/api/v1")
